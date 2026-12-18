@@ -1,4 +1,4 @@
-import { LanguageReview } from 'src/languagereviews/entities/languagereview.entity';
+import { LanguageReview } from '../../languagereviews/entities/languagereview.entity';
 import { Column, Entity, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()

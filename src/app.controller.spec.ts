@@ -1,4 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import type { Response } from 'express';
@@ -27,9 +26,11 @@ interface HealthJsonResult {
 
 describe('AppController', () => {
   it('should return health status UP when database query succeeds', async () => {
-    const mockAppService = { getHello: vi.fn().mockReturnValue('Hello World!') } as unknown as AppService;
+    const mockAppService = {
+      getHello: jest.fn().mockReturnValue('Hello World!'),
+    } as unknown as AppService;
     const mockDataSource = {
-      query: vi.fn().mockResolvedValue([{ '?column?': 1 }]),
+      query: jest.fn().mockResolvedValue([{ '?column?': 1 }]),
     } as unknown as DataSource;
 
     const controller = new AppController(mockAppService, mockDataSource);
@@ -57,9 +58,11 @@ describe('AppController', () => {
   });
 
   it('should return DEGRADED with 503 when database query fails', async () => {
-    const mockAppService = { getHello: vi.fn().mockReturnValue('Hello World!') } as unknown as AppService;
+    const mockAppService = {
+      getHello: jest.fn().mockReturnValue('Hello World!'),
+    } as unknown as AppService;
     const mockDataSource = {
-      query: vi.fn().mockRejectedValue(new Error('Connection lost')),
+      query: jest.fn().mockRejectedValue(new Error('Connection lost')),
     } as unknown as DataSource;
 
     const controller = new AppController(mockAppService, mockDataSource);
