@@ -1,4 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { getRepositoryToken } from '@nestjs/typeorm';
+import { LanguageReview } from './entities/languagereview.entity';
 import { LanguagereviewsService } from './languagereviews.service';
 
 describe('LanguagereviewsService', () => {
@@ -6,7 +8,11 @@ describe('LanguagereviewsService', () => {
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [LanguagereviewsService],
+      providers: [
+        LanguagereviewsService,
+        // The repository is not reached: these tests only build the module
+        { provide: getRepositoryToken(LanguageReview), useValue: {} },
+      ],
     }).compile();
 
     service = module.get<LanguagereviewsService>(LanguagereviewsService);

@@ -1,0 +1,11 @@
+# Only what the Dockerfile copies is needed: keep local dependencies,
+# build output, environment files and keys out of the build context
+node_modules
+dist
+coverage
+.git
+.github
+.env
+.env.*
+*.key
+*.pem

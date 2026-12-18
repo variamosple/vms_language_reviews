@@ -1,5 +1,5 @@
-import { Comment } from 'src/comments/entities/comment.entity';
-import { Reviewer } from 'src/reviewers/entities/reviewer.entity';
+import { Comment } from '../../comments/entities/comment.entity';
+import { Reviewer } from '../../reviewers/entities/reviewer.entity';
 import { Entity, Column, PrimaryGeneratedColumn, OneToMany } from 'typeorm';
 
 @Entity()

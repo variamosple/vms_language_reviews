@@ -8,7 +8,7 @@ export class CommentsService {
   constructor(
     @InjectRepository(Comment)
     private commentsRepository: Repository<Comment>,
-  ) { }
+  ) {}
 
   create(createComment: Comment) {
     return this.commentsRepository.insert(createComment);
