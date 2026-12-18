@@ -4,6 +4,7 @@ import { InjectDataSource } from '@nestjs/typeorm';
 import type { Response } from 'express';
 import { DataSource } from 'typeorm';
 import { AppService } from './app.service';
+import { Public } from './auth/public.decorator';
 
 @Controller()
 export class AppController {
@@ -20,6 +21,8 @@ export class AppController {
     return this.appService.getHello();
   }
 
+  // The platform reads the health of the service without a session
+  @Public()
   @Get('health')
   async getHealth(@Res() res: Response): Promise<void> {
     const reqStart = Date.now();

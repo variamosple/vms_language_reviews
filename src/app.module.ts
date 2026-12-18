@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ReviewersModule } from './reviewers/reviewers.module';
@@ -11,6 +12,7 @@ import { Comment } from './comments/entities/comment.entity';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UsersModule } from './users/users.module';
 import { User } from './users/entities/user.entity';
+import { SessionGuard } from './auth/session.guard';
 
 function requireConfig(configService: ConfigService, key: string): string {
   const value = configService.get<string>(key);
@@ -45,6 +47,7 @@ function requireConfig(configService: ConfigService, key: string): string {
     UsersModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  // Every route needs a session, except those marked @Public() (/health)
+  providers: [AppService, { provide: APP_GUARD, useClass: SessionGuard }],
 })
 export class AppModule {}
