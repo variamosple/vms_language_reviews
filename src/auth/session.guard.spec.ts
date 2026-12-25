@@ -10,6 +10,7 @@ import { initKeyStore } from '@variamosple/variamos-security';
 import * as cookieParser from 'cookie-parser';
 import { SignJWT } from 'jose';
 import * as request from 'supertest';
+import { ReviewAccessService } from '../access/review-access.service';
 import { AppController } from '../app.controller';
 import { AppService } from '../app.service';
 import { CommentsController } from '../comments/comments.controller';
@@ -127,6 +128,10 @@ describe('SessionGuard on every route', () => {
         { provide: CommentsService, useValue: crudService() },
         { provide: LanguagereviewsService, useValue: crudService() },
         { provide: ReviewersService, useValue: crudService() },
+        {
+          provide: ReviewAccessService,
+          useValue: { require: jest.fn(), requireAll: jest.fn() },
+        },
         { provide: UsersService, useValue: usersService },
         { provide: APP_GUARD, useClass: SessionGuard },
       ],

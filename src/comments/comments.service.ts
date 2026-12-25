@@ -10,20 +10,30 @@ export class CommentsService {
     private commentsRepository: Repository<Comment>,
   ) {}
 
-  create(createComment: Comment) {
-    return this.commentsRepository.insert(createComment);
+  create(reviewId: number, content: string, authorName: string) {
+    return this.commentsRepository.insert({
+      content,
+      authorName,
+      date: new Date().toISOString().slice(0, 10),
+      status: 'open',
+      languageReview: { id: reviewId },
+    });
   }
 
   findAll() {
     return this.commentsRepository.find();
   }
 
+  /** With its review, which gives the language. */
   findOne(id: number) {
-    return this.commentsRepository.findOneBy({ id });
+    return this.commentsRepository.findOne({
+      where: { id },
+      relations: ['languageReview'],
+    });
   }
 
-  update(id: number, updateComment: Comment) {
-    return this.commentsRepository.update({ id }, updateComment);
+  updateStatus(id: number, status: string) {
+    return this.commentsRepository.update({ id }, { status });
   }
 
   remove(id: number) {
