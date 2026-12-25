@@ -12,6 +12,8 @@ import { Comment } from './comments/entities/comment.entity';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UsersModule } from './users/users.module';
 import { User } from './users/entities/user.entity';
+import { Language } from './access/entities/language.entity';
+import { UserLanguage } from './access/entities/user-language.entity';
 import { SessionGuard } from './auth/session.guard';
 
 function requireConfig(configService: ConfigService, key: string): string {
@@ -37,7 +39,14 @@ function requireConfig(configService: ConfigService, key: string): string {
         schema: configService.get('DB_SCHEMA') || 'variamos',
         ssl: configService.get('DB_SSL') === 'true',
         synchronize: false,
-        entities: [LanguageReview, Reviewer, Comment, User],
+        entities: [
+          LanguageReview,
+          Reviewer,
+          Comment,
+          User,
+          Language,
+          UserLanguage,
+        ],
       }),
       inject: [ConfigService],
     }),

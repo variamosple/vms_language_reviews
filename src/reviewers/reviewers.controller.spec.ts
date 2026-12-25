@@ -1,5 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { ReviewAccessService } from '../access/review-access.service';
+import { LanguagereviewsService } from '../languagereviews/languagereviews.service';
 import { Reviewer } from './entities/reviewer.entity';
 import { ReviewersController } from './reviewers.controller';
 import { ReviewersService } from './reviewers.service';
@@ -11,6 +13,8 @@ describe('ReviewersController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [ReviewersController],
       providers: [
+        { provide: ReviewAccessService, useValue: {} },
+        { provide: LanguagereviewsService, useValue: {} },
         ReviewersService,
         // The repository is not reached: these tests only build the module
         { provide: getRepositoryToken(Reviewer), useValue: {} },
