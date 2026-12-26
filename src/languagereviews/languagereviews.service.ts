@@ -27,10 +27,15 @@ export class LanguagereviewsService {
   ): Promise<LanguageReview> {
     return this.languageReviewRepository.manager.transaction(
       async (manager) => {
-        // The lock makes two requests at once wait for each other
-        const language = await manager.findOne(Language, {
-          where: { id: String(languageId) },
-          lock: { mode: 'pessimistic_write' },
+        // The lock makes two requests at once wait for each other, until the
+        // end of the transaction. An advisory lock: the language belongs to
+        // another service, and locking its row needs the right to change it.
+        await manager.query(
+          "SELECT pg_advisory_xact_lock(hashtext('language_review'), $1)",
+          [languageId],
+        );
+        const language = await manager.findOneBy(Language, {
+          id: String(languageId),
         });
         if (!language || language.stateAccept === 'DELETED') {
           throw notFound('Language not found.');
