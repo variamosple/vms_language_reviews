@@ -1,16 +1,14 @@
 import { Column, Entity, PrimaryColumn } from 'typeorm';
 
 /**
- * An account of the platform, in the table `variamos.user` shared with the
- * admin service, which owns it. This service only reads it.
+ * An account of the platform, through the view `variamos.pub_user` that
+ * publishes these columns of the accounts of the admin service. This service
+ * has no right on the table, and only reads the view.
  */
-@Entity()
+@Entity('pub_user', { schema: 'variamos', synchronize: false })
 export class User {
   @PrimaryColumn({ type: 'text' })
   id: string;
-
-  @Column({ type: 'text' })
-  user: string;
 
   @Column({ type: 'text' })
   name: string;

@@ -36,7 +36,9 @@ function requireConfig(configService: ConfigService, key: string): string {
         username: requireConfig(configService, 'DB_USER'),
         password: requireConfig(configService, 'DB_PASSWORD'),
         database: configService.get('DB_DATABASE') || 'VariamosDB',
-        schema: configService.get('DB_SCHEMA') || 'variamos',
+        // The schema of the tables of this service. No default: a wrong one
+        // would start, answer /health, and fail on every review.
+        schema: requireConfig(configService, 'DB_SCHEMA'),
         ssl: configService.get('DB_SSL') === 'true',
         synchronize: false,
         entities: [

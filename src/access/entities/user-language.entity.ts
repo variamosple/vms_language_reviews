@@ -1,11 +1,11 @@
 import { Column, Entity, PrimaryColumn } from 'typeorm';
 
 /**
- * The link of an account with a language, in the table
- * `variamos.user_language` that the languages service owns. This service
- * only reads it.
+ * The link of an account with a language, through the view
+ * `variamos.pub_user_language` on the table of the languages service. This
+ * service only reads it.
  */
-@Entity()
+@Entity('pub_user_language', { schema: 'variamos', synchronize: false })
 export class UserLanguage {
   @PrimaryColumn({ name: 'user_id', type: 'text' })
   userId: string;

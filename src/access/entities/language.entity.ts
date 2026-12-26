@@ -1,10 +1,10 @@
 import { Column, Entity, PrimaryColumn } from 'typeorm';
 
 /**
- * A language, in the table `variamos.language` that the languages service
- * owns. This service only reads it.
+ * A language, through the view `variamos.pub_language` on the table of the
+ * languages service. This service only reads it: it cannot lock a row of it.
  */
-@Entity()
+@Entity('pub_language', { schema: 'variamos', synchronize: false })
 export class Language {
   // A text column, although the identifiers are numbers
   @PrimaryColumn({ type: 'text' })
