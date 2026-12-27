@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
-import * as cookieParser from 'cookie-parser';
 import { initKeyStore } from '@variamosple/variamos-security';
 import { AppModule } from './app.module';
+import { configureApplication } from './configure-application';
 
 async function bootstrap() {
   // The public key that verifies the session tokens
@@ -10,9 +10,7 @@ async function bootstrap() {
   await initKeyStore();
 
   const app = await NestFactory.create(AppModule);
-  // The session cookie of the platform (authToken), read by SessionGuard
-  app.use(cookieParser());
-  app.enableCors();
+  configureApplication(app);
   await app.listen(process.env.PORT || 3000);
 }
 bootstrap();
