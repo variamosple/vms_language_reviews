@@ -207,6 +207,33 @@ describe('SessionGuard on every route', () => {
       .expect(401);
   });
 
+  it('accepts a token signed with the previous key during rotation', async () => {
+    const previousKeyPath = join(keyFolder, 'previous-public.pem');
+    writeFileSync(
+      previousKeyPath,
+      otherKeys.publicKey.export({ type: 'spki', format: 'pem' }),
+    );
+    const thirdKeys = rsaKeys();
+    process.env.VARIAMOS_PREVIOUS_PUBLIC_KEY_PATH = previousKeyPath;
+    try {
+      await initKeyStore();
+      const fromPrevious = await token({ key: otherKeys.privateKey });
+      await request(app.getHttpServer())
+        .get('/languagereviews/language/1')
+        .set('Authorization', `Bearer ${fromPrevious}`)
+        .expect(200);
+
+      const fromUnknown = await token({ key: thirdKeys.privateKey });
+      await request(app.getHttpServer())
+        .get('/languagereviews/language/1')
+        .set('Authorization', `Bearer ${fromUnknown}`)
+        .expect(401);
+    } finally {
+      delete process.env.VARIAMOS_PREVIOUS_PUBLIC_KEY_PATH;
+      await initKeyStore();
+    }
+  });
+
   it.each([
     ['post', '/users'],
     ['get', '/users/user-1'],

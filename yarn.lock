@@ -1178,10 +1178,10 @@
     "@typescript-eslint/types" "5.54.1"
     eslint-visitor-keys "^3.3.0"
 
-"@variamosple/variamos-security@^0.3.1":
-  version "0.3.1"
-  resolved "https://registry.npmjs.org/@variamosple/variamos-security/-/variamos-security-0.3.1.tgz"
-  integrity sha512-aqg1SpYW2HzRN9nsf1Num9vaB+0A3d+6WdJCUkOhzqHswv5+rFSPUXAJ86+vgN1qII8M3UiKaXL15kXfDGRWfw==
+"@variamosple/variamos-security@^0.4.0":
+  version "0.4.0"
+  resolved "https://registry.npmjs.org/@variamosple/variamos-security/-/variamos-security-0.4.0.tgz"
+  integrity sha512-CmRNjg2xvSQdPLT8oUcudqaNFEEuR+icrglapqHyqsqF/xBI4DiSqyKfbDU0Vf9qP+IvyCZG2P0eIQFOJbmFsQ==
   dependencies:
     jose "^6.2.17"
 
