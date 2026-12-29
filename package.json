@@ -30,7 +30,7 @@
     "@nestjs/mapped-types": "*",
     "@nestjs/platform-express": "^9.0.0",
     "@nestjs/typeorm": "^9.0.1",
-    "@variamosple/variamos-security": "^0.3.1",
+    "@variamosple/variamos-security": "^0.4.0",
     "cookie-parser": "^1.4.7",
     "pg": "^8.10.0",
     "reflect-metadata": "^0.1.13",
